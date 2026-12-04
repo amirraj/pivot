@@ -1,0 +1,503 @@
+{
+  "description": "Independent website edits made from original video recordings and recorded sensor data.",
+  "clips": [
+    {
+      "file": "assets/videos/real/narrow-passage.mp4",
+      "poster": "assets/images/real/narrow-passage.webp",
+      "kind": "physical robot",
+      "playback_speed": 1,
+      "duration_seconds": 16.0,
+      "composition": "Full overhead camera view with ground-camera inset and a colorful, paired-robot LiDAR cutout placed over unused background.",
+      "sources": [
+        {
+          "file": "drone/DJI_0657.MP4",
+          "start_seconds": 4.68
+        },
+        {
+          "file": "mobile-videos-from-demo/IMG_2355.MOV",
+          "start_seconds": 6.5
+        }
+      ],
+      "synchronization": "Verified recording-clock offsets align both camera streams; LiDAR is aligned with an estimated motion-correlation offset.",
+      "bytes": 3525215,
+      "processing": "Fresh composition from original camera recordings; synchronized LiDAR cutout, phone HDR tone mapping, existing privacy blur tracks, and playback-speed badge. No camera-name labels.",
+      "camera_inset": {
+        "initial_rect_xywh": [
+          954,
+          364,
+          308,
+          338
+        ],
+        "position_keyframes": [],
+        "position_transition": null
+      },
+      "lidar_cutout": {
+        "sources": [
+          {
+            "sensor": "A1",
+            "file": "robot-sensor-from-demo/Unconfirmed 496395.crdownload"
+          },
+          {
+            "sensor": "B1",
+            "file": "robot-sensor-from-demo/Unconfirmed 967847.crdownload"
+          }
+        ],
+        "master_start_utc": "2026-11-24 01:08:39.5",
+        "source_duration_seconds": 16,
+        "initial_frame_rect_xywh": [
+          18,
+          18,
+          416,
+          260
+        ],
+        "position_keyframes": [],
+        "position_transition": null,
+        "render_size": [
+          512,
+          320
+        ],
+        "clock_relation": "video_master_time = scan_midpoint_time + estimated_offset_seconds",
+        "estimated_offset_seconds": -0.17,
+        "time_reference": "Sensor header time, using scan midpoint (header stamp + 50 ms); offset L estimated from recorded video motion and IMU activity. No claim of exact hardware clock synchronization.",
+        "synchronization_evidence": "Phone-to-IMU activity correlations over short windows yield shifts near -0.17 s.",
+        "pose_origin": "Offline reconstruction from the measured LiDAR and IMU records; estimated scan-to-map registration, not recorded ground-truth robot poses.",
+        "registration": "Floor leveling, IMU deskewing, per-sensor scan-to-map trajectories, and overlap/constrained pair-map registration",
+        "processing": "Measured Livox points registered through floor leveling and scan-to-map trajectories; dual-robot clouds in common estimated map; 4-hit persistent static voxels with first-seen reveal plus last 0.25s live scans; common height colors. No synthetic robot or load geometry, connecting lines, or labels.",
+        "source_cache_sha256": "f0c29d6fe84258d34256eb0e8fbf18a83e515241e26507ded189031ad405f21c"
+      }
+    },
+    {
+      "file": "assets/videos/real/low-gate.mp4",
+      "poster": "assets/images/real/low-gate.webp",
+      "kind": "physical robot",
+      "playback_speed": 2,
+      "duration_seconds": 29.0,
+      "composition": "Full overhead camera view with ground-camera inset and a colorful, paired-robot LiDAR cutout placed over unused background.",
+      "sources": [
+        {
+          "file": "drone/DJI_0659.MP4",
+          "start_seconds": 29.13
+        },
+        {
+          "file": "mobile-videos-from-demo/IMG_2357.MOV",
+          "start_seconds": 274.0
+        }
+      ],
+      "synchronization": "Verified recording-clock offsets align both camera streams; LiDAR is aligned with an estimated motion-correlation offset.",
+      "bytes": 7614141,
+      "processing": "Fresh composition from original camera recordings; synchronized LiDAR cutout, phone HDR tone mapping, existing privacy blur tracks, and playback-speed badge. No camera-name labels.",
+      "camera_inset": {
+        "initial_rect_xywh": [
+          954,
+          364,
+          308,
+          338
+        ],
+        "position_keyframes": [],
+        "position_transition": null
+      },
+      "lidar_cutout": {
+        "sources": [
+          {
+            "sensor": "B2",
+            "file": "robot-sensor-from-demo/Unconfirmed 673586.crdownload"
+          },
+          {
+            "sensor": "A2",
+            "file": "Downloads/Unconfirmed 821858.crdownload"
+          }
+        ],
+        "master_start_utc": "2026-11-24 02:41:10.0",
+        "source_duration_seconds": 58,
+        "initial_frame_rect_xywh": [
+          886,
+          56,
+          376,
+          235
+        ],
+        "position_keyframes": [],
+        "position_transition": null,
+        "render_size": [
+          512,
+          320
+        ],
+        "clock_relation": "video_master_time = scan_midpoint_time + estimated_offset_seconds",
+        "estimated_offset_seconds": -0.64,
+        "time_reference": "Sensor header time, using scan midpoint (header stamp + 50 ms); offset L estimated from recorded video motion and IMU activity. No claim of exact hardware clock synchronization.",
+        "synchronization_evidence": "Drone-to-IMU activity windows yield -462.49 s versus the existing camera-to-master correction of -463.13 s, giving L=-0.64 s.",
+        "pose_origin": "Offline reconstruction from the measured LiDAR and IMU records; estimated scan-to-map registration, not recorded ground-truth robot poses.",
+        "registration": "B2-anchored LiDAR/IMU registration, A2 aligned through occupancy matching and per-scan ICP",
+        "processing": "Measured Livox points registered through floor leveling and scan-to-map trajectories; dual-robot clouds in common estimated map; 4-hit persistent static voxels with first-seen reveal plus last 0.25s live scans; common height colors. No synthetic robot or load geometry, connecting lines, or labels.",
+        "source_cache_sha256": "e5d9617a2c4a84386ef5426a03cdd03ab0b4dec03bfa4f788b6b739d72b64311"
+      }
+    },
+    {
+      "file": "assets/videos/real/offset-corridor.mp4",
+      "poster": "assets/images/real/offset-corridor.webp",
+      "kind": "physical robot",
+      "playback_speed": 1.5,
+      "duration_seconds": 26.0,
+      "composition": "Full native drone frame with synchronized cropped ground-camera inset",
+      "sources": [
+        {
+          "file": "drone/DJI_0661.MP4",
+          "start_seconds": 0.3
+        },
+        {
+          "file": "mobile-videos-from-demo/IMG_2360.MOV",
+          "start_seconds": 73.0
+        }
+      ],
+      "synchronization": "Verified recording-clock offsets; both streams advance together.",
+      "bytes": 5559459,
+      "processing": "Re-rendered from original synchronized recordings without camera labels; playback-speed badge retained. Original crop, HDR tone mapping, and bystander blur tracks preserved."
+    },
+    {
+      "file": "assets/videos/real/right-angle-turn.mp4",
+      "poster": "assets/images/real/right-angle-turn.webp",
+      "kind": "physical robot",
+      "playback_speed": 2,
+      "duration_seconds": 33.25,
+      "composition": "Full overhead camera view with ground-camera inset and a colorful, paired-robot LiDAR cutout placed over unused background.",
+      "sources": [
+        {
+          "file": "drone/DJI_0662.MP4",
+          "start_seconds": 5.7
+        },
+        {
+          "file": "mobile-videos-from-demo/IMG_2361.MOV",
+          "start_seconds": 223.0
+        }
+      ],
+      "synchronization": "Verified recording-clock offsets align both camera streams; LiDAR is aligned with an estimated motion-correlation offset.",
+      "bytes": 8890712,
+      "processing": "Fresh composition from original camera recordings; synchronized LiDAR cutout, phone HDR tone mapping, existing privacy blur tracks, and playback-speed badge. No camera-name labels.",
+      "camera_inset": {
+        "initial_rect_xywh": [
+          18,
+          280,
+          188,
+          422
+        ],
+        "position_keyframes": [],
+        "position_transition": null
+      },
+      "lidar_cutout": {
+        "sources": [
+          {
+            "sensor": "A3",
+            "file": "robot-sensor-from-demo/rosbag_0-003.db3"
+          },
+          {
+            "sensor": "B3",
+            "file": "robot-sensor-from-demo/rosbag_0-001.db3"
+          }
+        ],
+        "master_start_utc": "2026-11-24 05:40:27.0",
+        "source_duration_seconds": 66.5,
+        "initial_frame_rect_xywh": [
+          886,
+          56,
+          376,
+          235
+        ],
+        "position_keyframes": [],
+        "position_transition": null,
+        "render_size": [
+          512,
+          320
+        ],
+        "clock_relation": "video_master_time = scan_midpoint_time + estimated_offset_seconds",
+        "estimated_offset_seconds": -0.9,
+        "time_reference": "Sensor header time, using scan midpoint (header stamp + 50 ms); offset L estimated from recorded video motion and IMU activity. No claim of exact hardware clock synchronization.",
+        "synchronization_evidence": "Joint phone/Samsung-to-IMU activity correlation peaks at L=-0.90 s.",
+        "pose_origin": "Offline reconstruction from the measured LiDAR and IMU records; estimated scan-to-map registration, not recorded ground-truth robot poses.",
+        "registration": "Floor leveling, IMU deskewing, per-sensor scan-to-map trajectories, and overlap/constrained pair-map registration",
+        "processing": "Measured Livox points registered through floor leveling and scan-to-map trajectories; dual-robot clouds in common estimated map; 4-hit persistent static voxels with first-seen reveal plus last 0.25s live scans; common height colors. No synthetic robot or load geometry, connecting lines, or labels.",
+        "source_cache_sha256": "e947f729c7b40487b295ddb5f5952e722d50e87e8c1cdc32b3e531466a00de02"
+      }
+    },
+    {
+      "file": "assets/videos/real/right-angle-turn-2.mp4",
+      "poster": "assets/images/real/right-angle-turn-2.webp",
+      "kind": "physical robot",
+      "playback_speed": 1.5,
+      "duration_seconds": 29.333333333333332,
+      "composition": "Full overhead camera view with ground-camera inset and a colorful, paired-robot LiDAR cutout placed over unused background.",
+      "sources": [
+        {
+          "file": "drone/DJI_0663.MP4",
+          "start_seconds": 10.17
+        },
+        {
+          "file": "mobile-videos-from-demo/IMG_2362.MOV",
+          "start_seconds": 70.0
+        }
+      ],
+      "synchronization": "Verified recording-clock offsets align both camera streams; LiDAR is aligned with an estimated motion-correlation offset.",
+      "bytes": 7941022,
+      "processing": "Fresh composition from original camera recordings; synchronized LiDAR cutout, phone HDR tone mapping, existing privacy blur tracks, and playback-speed badge. No camera-name labels.",
+      "camera_inset": {
+        "initial_rect_xywh": [
+          1074,
+          280,
+          188,
+          422
+        ],
+        "position_keyframes": [
+          {
+            "output_seconds": 0,
+            "rect": [
+              1074,
+              280,
+              188,
+              422
+            ]
+          },
+          {
+            "output_seconds": 14.5,
+            "rect": [
+              1074,
+              280,
+              188,
+              422
+            ]
+          },
+          {
+            "output_seconds": 15.0,
+            "rect": [
+              18,
+              280,
+              188,
+              422
+            ]
+          }
+        ],
+        "position_transition": {
+          "type": "crossfade",
+          "start_seconds": 14.5,
+          "end_seconds": 15.0,
+          "to_rect": [
+            18,
+            280,
+            188,
+            422
+          ]
+        }
+      },
+      "lidar_cutout": {
+        "sources": [
+          {
+            "sensor": "A3",
+            "file": "robot-sensor-from-demo/rosbag_0-003.db3"
+          },
+          {
+            "sensor": "B3",
+            "file": "robot-sensor-from-demo/rosbag_0-001.db3"
+          }
+        ],
+        "master_start_utc": "2026-11-24 05:43:53.0",
+        "source_duration_seconds": 44,
+        "initial_frame_rect_xywh": [
+          926,
+          18,
+          336,
+          210
+        ],
+        "position_keyframes": [
+          {
+            "output_seconds": 0,
+            "rect": [
+              926,
+              18,
+              336,
+              210
+            ]
+          },
+          {
+            "output_seconds": 14.5,
+            "rect": [
+              926,
+              18,
+              336,
+              210
+            ]
+          },
+          {
+            "output_seconds": 15.0,
+            "rect": [
+              18,
+              18,
+              336,
+              210
+            ]
+          }
+        ],
+        "position_transition": {
+          "type": "crossfade",
+          "start_seconds": 14.5,
+          "end_seconds": 15.0,
+          "to_rect": [
+            18,
+            18,
+            336,
+            210
+          ]
+        },
+        "render_size": [
+          512,
+          320
+        ],
+        "clock_relation": "video_master_time = scan_midpoint_time + estimated_offset_seconds",
+        "estimated_offset_seconds": -0.94,
+        "time_reference": "Sensor header time, using scan midpoint (header stamp + 50 ms); offset L estimated from recorded video motion and IMU activity. No claim of exact hardware clock synchronization.",
+        "synchronization_evidence": "Drone-to-IMU activity correlation gives -464.23 s versus the existing camera-to-master correction -465.17 s, giving L=-0.94 s; repeated gait motion makes this alignment less certain.",
+        "pose_origin": "Offline reconstruction from the measured LiDAR and IMU records; estimated scan-to-map registration, not recorded ground-truth robot poses.",
+        "registration": "Floor leveling, IMU deskewing, per-sensor scan-to-map trajectories, and overlap/constrained pair-map registration",
+        "processing": "Measured Livox points registered through floor leveling and scan-to-map trajectories; dual-robot clouds in common estimated map; 4-hit persistent static voxels with first-seen reveal plus last 0.25s live scans; common height colors. No synthetic robot or load geometry, connecting lines, or labels.",
+        "source_cache_sha256": "266cad46821b3b3abf035b7a35ed90e25017ccf48f67842e8136c2cfe0cf9915"
+      }
+    },
+    {
+      "file": "assets/videos/real/hero-reel.mp4",
+      "poster": "assets/images/real/hero-reel.webp",
+      "kind": "physical robot",
+      "playback_speed": 1,
+      "duration_seconds": 24,
+      "composition": "Four full-frame raw drone shots, clean cuts, no title cards",
+      "shots": [
+        {
+          "source": "drone/DJI_0661.MP4",
+          "start_seconds": 3,
+          "duration_seconds": 6
+        },
+        {
+          "source": "drone/DJI_0657.MP4",
+          "start_seconds": 8,
+          "duration_seconds": 6
+        },
+        {
+          "source": "drone/DJI_0659.MP4",
+          "start_seconds": 65,
+          "duration_seconds": 6
+        },
+        {
+          "source": "drone/DJI_0663.MP4",
+          "start_seconds": 24,
+          "duration_seconds": 6
+        }
+      ],
+      "bytes": 4643806
+    },
+    {
+      "file": "assets/videos/training/vr-sofa.mp4",
+      "poster": "assets/images/training/vr-sofa.webp",
+      "kind": "paired VR demonstration",
+      "playback_speed": 1,
+      "duration_seconds": 18,
+      "source": "cvpr-vr-object-variety/clips/01_s_curve_tight_sofa_01_third_person.mp4",
+      "start_seconds": 68,
+      "inset_source": "cvpr-vr-object-variety/clips/01_s_curve_tight_sofa_01_first_person.mp4",
+      "synchronization": "Shared original recording clock.",
+      "bytes": 3795530
+    },
+    {
+      "file": "assets/videos/training/vr-wardrobe.mp4",
+      "poster": "assets/images/training/vr-wardrobe.webp",
+      "kind": "paired VR demonstration",
+      "playback_speed": 1,
+      "duration_seconds": 18,
+      "source": "cvpr-vr-object-variety/clips/02_s_curve_tight_wardrobe_01_third_person.mp4",
+      "start_seconds": 60,
+      "bytes": 3449230
+    },
+    {
+      "file": "assets/videos/training/vr-desk.mp4",
+      "poster": "assets/images/training/vr-desk.webp",
+      "kind": "paired VR demonstration",
+      "playback_speed": 1,
+      "duration_seconds": 18,
+      "source": "cvpr-vr-object-variety/clips/06_doorway_tight_office_desk_01_third_person.mp4",
+      "start_seconds": 54,
+      "bytes": 3678089
+    },
+    {
+      "file": "assets/videos/training/vr-bookcase.mp4",
+      "poster": "assets/images/training/vr-bookcase.webp",
+      "kind": "paired VR demonstration",
+      "playback_speed": 1,
+      "duration_seconds": 18,
+      "source": "cvpr-vr-object-variety/clips/04_right_angle_tight_bookcase_01_third_person.mp4",
+      "start_seconds": 30,
+      "bytes": 3962376
+    },
+    {
+      "file": "assets/videos/training/sim-low-clearance.mp4",
+      "poster": "assets/images/training/sim-low-clearance.webp",
+      "kind": "simulation",
+      "playback_speed": 1,
+      "duration_seconds": 20,
+      "source": "Sim/vla/low_clearance_t4_05_office/training_preview.mp4",
+      "start_seconds": 14,
+      "bytes": 1808958
+    },
+    {
+      "file": "assets/videos/training/sim-pitched-pivot.mp4",
+      "poster": "assets/images/training/sim-pitched-pivot.webp",
+      "kind": "simulation",
+      "playback_speed": 1,
+      "duration_seconds": 20,
+      "source": "Sim/vla/pitched_pivot_t4_10_apartment/training_preview.mp4",
+      "start_seconds": 24,
+      "bytes": 2294728
+    },
+    {
+      "file": "assets/videos/training/sim-narrowing.mp4",
+      "poster": "assets/images/training/sim-narrowing.webp",
+      "kind": "simulation",
+      "playback_speed": 1,
+      "duration_seconds": 18,
+      "source": "Sim/vla/width_reduction_t2_07_workshop/training_preview.mp4",
+      "start_seconds": 14,
+      "bytes": 2290072
+    },
+    {
+      "file": "assets/videos/training/sim-wall-obstacle.mp4",
+      "poster": "assets/images/training/sim-wall-obstacle.webp",
+      "kind": "simulation",
+      "playback_speed": 1,
+      "duration_seconds": 20,
+      "source": "Sim/vla/wall_obstacle_t4_10_apartment/training_preview.mp4",
+      "start_seconds": 25,
+      "bytes": 2366994
+    },
+    {
+      "file": "assets/videos/perception/real-lidar.mp4",
+      "poster": "assets/images/perception/real-lidar.webp",
+      "kind": "ROS 2 SQLite bag B2",
+      "playback_speed": 1,
+      "duration_seconds": 20,
+      "source": "robot-sensor-from-demo/Unconfirmed 673586.crdownload",
+      "processing": "Actual sensor-frame Livox point clouds; two consecutive scans colored by measured range, and same-bag onboard RGB inset. Proper 180 degree X-axis sensor flip; not a fused world map. Virtual viewing angle moves slowly.",
+      "synchronization": "Nearest recorded bag host timestamp, selecting RGB and LiDAR at the same playback time. No external-camera synchronization assertion.",
+      "start_utc": "2026-11-24 02:41:14",
+      "end_utc": "2026-11-24 02:41:34",
+      "max_nearest_rgb_delta_ms": 33.504,
+      "max_nearest_lidar_delta_ms": 47.751424,
+      "bytes": 10568539
+    },
+    {
+      "file": "assets/videos/perception/sim-dual-view.mp4",
+      "poster": "assets/images/perception/sim-dual-view.webp",
+      "kind": "Simulation perception H5",
+      "playback_speed": 1,
+      "duration_seconds": 18,
+      "source": "Sim/vla/pitched_pivot_t3_05_office/perception.h5",
+      "processing": "Actual g1_a and g1_b RGB streams next to height-colored LiDAR. Recorded T_world_sensor transforms align point clouds in world coordinates. Keeps 1.6 seconds of recent scans, removes sensor self hits, crops 6 m around mean sensor location, 3.5 cm voxel sampling; virtual camera orbit. No inferred policy overlay.",
+      "synchronization": "RGB and LiDAR selected by recorded training_time; each robot nearest RGB frame to shared playback time.",
+      "training_time_start": 33,
+      "training_time_end": 51,
+      "bytes": 5831026
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>PIVOT — Cooperative Humanoid Loco-Manipulation</title>
+  <meta name="description" content="PIVOT enables two humanoid robots to carry shared loads through confined spaces. Research from George Mason University, with real-robot demonstrations and a shared-load learning framework.">
+  <link rel="canonical" href="https://amirraj.com/pivot/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://amirraj.com/pivot/">
+  <meta property="og:title" content="PIVOT: Learning Cooperative Humanoid Loco-Manipulation in Confined Spaces">
+  <meta property="og:description" content="Two humanoids. One shared load. Coordinated motion through confined spaces.">
+  <meta property="og:image" content="https://amirraj.com/pivot/assets/images/teaser.webp">
+  <meta property="og:image:alt" content="PIVOT cooperative humanoid transport in simulation, on real robots, and in paired VR demonstrations.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PIVOT: Learning Cooperative Humanoid Loco-Manipulation in Confined Spaces">
+  <meta name="twitter:description" content="Two humanoids. One shared load. Coordinated motion through confined spaces.">
+  <meta name="twitter:image" content="https://amirraj.com/pivot/assets/images/teaser.webp">
+  <meta name="twitter:image:alt" content="PIVOT cooperative humanoid transport in simulation, on real robots, and in paired VR demonstrations.">
+  <meta name="citation_title" content="PIVOT: Learning Cooperative Humanoid Loco-Manipulation in Confined Spaces">
+  <meta name="citation_author" content="Amir Hossain Raj">
+  <meta name="citation_author" content="Dibyendu Das">
+  <meta name="citation_author" content="Harsh Rangwala">
+  <meta name="citation_author" content="Xuesu Xiao">
+  <meta name="citation_publication_date" content="2026/11/27">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.36906">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon.svg?v=couch-stairs" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/lato-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lato-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-paper" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8zM14 3v5h5M8 12h8M8 16h6"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="wordmark" href="#" aria-label="PIVOT home"><svg viewBox="0 0 36 28" aria-hidden="true"><circle cx="5" cy="14" r="4"/><circle cx="31" cy="14" r="4"/><path d="M10 5h16v18H10z"/></svg>PIVOT</a>
+      <div class="nav-links"><a href="#robots">Robots</a><a href="#method">Method</a><a href="#learning">Learning</a></div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="paper-title">
+      <div class="hero-intro">
+        <h1 id="paper-title"><span class="hero-name"><span class="sr-only">PIVOT</span><span class="friends-wordmark" aria-hidden="true"><span>P</span><i></i><span>I</span><i></i><span>V</span><i></i><span>O</span><i></i><span>T</span></span></span><span class="paper-title">Learning Cooperative Humanoid<br class="desktop-break"> Loco-Manipulation in Confined Spaces</span></h1>
+        <div class="authors"><span>Amir Hossain Raj</span><span>Dibyendu Das<sup aria-describedby="equal-contribution">*</sup></span><span>Harsh Rangwala<sup aria-describedby="equal-contribution">*</sup></span><span>Xuesu Xiao</span></div>
+        <p class="affiliation">George Mason University</p>
+        <div class="resource-links">
+          <a class="button button-primary" href="https://arxiv.org/pdf/2611.36906" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-paper"/></svg>Paper</a>
+          <a class="button" href="#robots"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>Videos</a>
+          <button class="button button-soon" type="button" disabled aria-label="Code — coming soon"><svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg><span class="code-label">Code<small>Coming soon</small></span></button>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-film">
+          <video id="hero-video" muted loop playsinline preload="none" poster="assets/images/real/hero-reel.webp" aria-label="Real-robot highlights: two Unitree G1 humanoids carry loads through narrow passages, low ceilings, and turns">
+            <source data-src="assets/videos/real/hero-reel.mp4" type="video/mp4">
+          </video>
+          <button id="hero-toggle" class="film-toggle" type="button" aria-label="Play background video"><span class="play-glyph" aria-hidden="true">▶</span><span class="toggle-label">Play</span></button>
+        </div>
+      </figure>
+    </section>
+
+    <section id="robots" class="robot-section wrap section-space" aria-labelledby="robots-heading">
+      <div class="section-intro"><h2 id="robots-heading">The one where the robots pivot.</h2></div>
+      <div class="video-gallery" data-gallery>
+            <div id="robots-panel" class="gallery-panel" role="tabpanel" aria-labelledby="robots-narrow-passage">
+              <video controls muted playsinline preload="none" poster="assets/images/real/narrow-passage.webp" aria-label="Two humanoids carry a long box through a narrow passage, with synchronized camera views and combined LiDAR scans.">
+                <source src="assets/videos/real/narrow-passage.mp4" type="video/mp4">
+                <a href="assets/videos/real/narrow-passage.mp4">Download this video</a>
+              </video>
+            </div>
+            <div class="clip-choices" role="tablist" aria-label="Robots demonstrations">
+              <button id="robots-narrow-passage" type="button" role="tab" aria-selected="true" aria-controls="robots-panel" tabindex="0" data-clip="assets/videos/real/narrow-passage.mp4" data-poster="assets/images/real/narrow-passage.webp" data-label="Two humanoids carry a long box through a narrow passage, with synchronized camera views and combined LiDAR scans. Shown at 1× speed."><img src="assets/images/real/narrow-passage.webp" alt="" loading="lazy" width="320" height="180"><span>Narrow passage</span></button>
+              <button id="robots-low-gate" type="button" role="tab" aria-selected="false" aria-controls="robots-panel" tabindex="-1" data-clip="assets/videos/real/low-gate.mp4" data-poster="assets/images/real/low-gate.webp" data-label="Two humanoids carry a board beneath a low gate, with synchronized camera views and combined LiDAR scans. Shown at 2× speed."><img src="assets/images/real/low-gate.webp" alt="" loading="lazy" width="320" height="180"><span>Low clearance</span></button>
+              <button id="robots-offset-corridor" type="button" role="tab" aria-selected="false" aria-controls="robots-panel" tabindex="-1" data-clip="assets/videos/real/offset-corridor.mp4" data-poster="assets/images/real/offset-corridor.webp" data-label="Two humanoids coordinate a long box through an offset corridor, with matched overhead and ground views. Shown at 1.5× speed."><img src="assets/images/real/offset-corridor.webp" alt="" loading="lazy" width="320" height="180"><span>Offset corridor</span></button>
+              <button id="robots-right-angle-turn" type="button" role="tab" aria-selected="false" aria-controls="robots-panel" tabindex="-1" data-clip="assets/videos/real/right-angle-turn.mp4" data-poster="assets/images/real/right-angle-turn.webp" data-label="Two humanoids maneuver a large box around a right-angle turn, with synchronized camera views and combined LiDAR scans. Shown at 2× speed."><img src="assets/images/real/right-angle-turn.webp" alt="" loading="lazy" width="320" height="180"><span>Right-angle turn</span></button>
+              <button id="robots-right-angle-turn-2" type="button" role="tab" aria-selected="false" aria-controls="robots-panel" tabindex="-1" data-clip="assets/videos/real/right-angle-turn-2.mp4" data-poster="assets/images/real/right-angle-turn-2.webp" data-label="A second real-robot run carrying a large box through a right-angle turn, with synchronized camera views and combined LiDAR scans. Shown at 1.5× speed."><img src="assets/images/real/right-angle-turn-2.webp" alt="" loading="lazy" width="320" height="180"><span>Another turn</span></button>
+            </div>
+          </div>
+    </section>
+
+    <section id="method" class="method wrap section-space" aria-labelledby="method-heading">
+      <div class="section-intro">
+        <h2 id="method-heading">The load is the common reference.</h2>
+        <p>PIVOT treats the object and both robots as one system. A single policy combines their onboard observations in a frame attached to the load, then predicts how the object and its carriers should move together.</p>
+      </div>
+      <div class="method-layout">
+        <figure class="paper-figure">
+          <a class="figure-link" href="assets/documents/figures/shared-load.pdf" data-zoom="assets/images/shared-load.webp" data-caption="Shared-load actions, aligned perception, and clearance-guided motion selection." aria-label="Enlarge the shared-load perception and action figure">
+            <img src="assets/images/shared-load.webp" width="2400" height="1410" loading="lazy" alt="Two humanoids around a shared load, with aligned camera and LiDAR observations and candidate motions ranked by the predicted clearance of the team.">
+            <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg>Enlarge</span>
+          </a>
+        </figure>
+        <div class="method-points">
+          <article><h3>See together</h3><p>Align both robots’ RGB and LiDAR observations so one robot’s view can help when the other is occluded.</p></article>
+          <article><h3>Plan together</h3><p>Predict motions of the load and both carriers, selecting a candidate using the entire team’s estimated clearance.</p></article>
+          <article><h3>Move together</h3><p>Send synchronized hand and pelvis targets to each robot’s onboard whole-body controller.</p></article>
+        </div>
+      </div>
+      <div class="perception-grid">
+        <article class="media-study">
+          <h3>Real-robot sensing</h3>
+          <video controls muted playsinline preload="none" poster="assets/images/perception/real-lidar.webp" aria-label="Colorful visualization of recorded real-robot LiDAR measurements">
+            <source src="assets/videos/perception/real-lidar.mp4" type="video/mp4">
+            <a href="assets/videos/perception/real-lidar.mp4">Download the LiDAR video</a>
+          </video>
+        </article>
+        <article class="media-study">
+          <h3>Simulated RGB + LiDAR</h3>
+          <video controls muted playsinline preload="none" poster="assets/images/perception/sim-dual-view.webp" aria-label="Both simulated robots’ camera streams and geometrically aligned LiDAR observations">
+            <source src="assets/videos/perception/sim-dual-view.mp4" type="video/mp4">
+            <a href="assets/videos/perception/sim-dual-view.mp4">Download the simulated perception video</a>
+          </video>
+        </article>
+      </div>
+    </section>
+
+    <section id="learning" class="learning wrap section-space" aria-labelledby="learning-heading">
+      <div class="section-intro">
+        <h2 id="learning-heading">From demonstrations to a shared policy.</h2>
+        <p>Simulation, paired human demonstrations in VR, and real-robot teleoperation all teach the same load-and-carrier action space.</p>
+      </div>
+      <figure class="paper-figure pipeline-figure">
+        <a class="figure-link" href="assets/documents/figures/pipeline.pdf" data-zoom="assets/images/pipeline.webp" data-caption="The complete PIVOT training and deployment pipeline." aria-label="Enlarge the complete PIVOT training and deployment pipeline">
+          <img src="assets/images/pipeline.webp" width="2400" height="1167" loading="lazy" alt="PIVOT pipeline: VR demonstrations guide a privileged teacher, a visual student learns from simulation and demonstrations, and reinforcement learning refines the policy. At deployment the policy coordinates both robots from aligned onboard observations.">
+          <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg>Enlarge</span>
+        </a>
+      </figure>
+      <div class="training-stages">
+        <article><h3>Teacher learning</h3><p>Paired VR demonstrations guide reinforcement learning through a maneuver prior and intermediate starting states.</p></article>
+        <article><h3>Student co-training</h3><p>A visual policy learns from teacher-labeled simulation, VR demonstrations, and real-robot teleoperation.</p></article>
+        <article><h3>RL refinement</h3><p>The student refines its coordinated behavior through reinforcement learning on its own simulation rollouts.</p></article>
+      </div>
+      <div class="learning-demos">
+        <article class="media-study"><h3>Learning from paired demonstrations</h3>
+          <div class="video-gallery compact-gallery" data-gallery>
+            <div id="vr-panel" class="gallery-panel" role="tabpanel" aria-labelledby="vr-vr-sofa">
+              <video controls muted playsinline preload="none" poster="assets/images/training/vr-sofa.webp" aria-label="Paired VR demonstration carrying a sofa through an S-curve, including a synchronized headset view.">
+                <source src="assets/videos/training/vr-sofa.mp4" type="video/mp4">
+                <a href="assets/videos/training/vr-sofa.mp4">Download this video</a>
+              </video>
+            </div>
+            <div class="clip-choices" role="tablist" aria-label="Vr demonstrations">
+              <button id="vr-vr-sofa" type="button" role="tab" aria-selected="true" aria-controls="vr-panel" tabindex="0" data-clip="assets/videos/training/vr-sofa.mp4" data-poster="assets/images/training/vr-sofa.webp" data-label="Paired VR demonstration carrying a sofa through an S-curve, including a synchronized headset view."><img src="assets/images/training/vr-sofa.webp" alt="" loading="lazy" width="320" height="180"><span>Sofa</span></button>
+              <button id="vr-vr-wardrobe" type="button" role="tab" aria-selected="false" aria-controls="vr-panel" tabindex="-1" data-clip="assets/videos/training/vr-wardrobe.mp4" data-poster="assets/images/training/vr-wardrobe.webp" data-label="Paired VR demonstration carrying a wardrobe through an S-curve."><img src="assets/images/training/vr-wardrobe.webp" alt="" loading="lazy" width="320" height="180"><span>Wardrobe</span></button>
+              <button id="vr-vr-desk" type="button" role="tab" aria-selected="false" aria-controls="vr-panel" tabindex="-1" data-clip="assets/videos/training/vr-desk.mp4" data-poster="assets/images/training/vr-desk.webp" data-label="Paired VR demonstration carrying a desk through a doorway."><img src="assets/images/training/vr-desk.webp" alt="" loading="lazy" width="320" height="180"><span>Desk</span></button>
+              <button id="vr-vr-bookcase" type="button" role="tab" aria-selected="false" aria-controls="vr-panel" tabindex="-1" data-clip="assets/videos/training/vr-bookcase.mp4" data-poster="assets/images/training/vr-bookcase.webp" data-label="Paired VR demonstration carrying a bookcase around a right-angle turn."><img src="assets/images/training/vr-bookcase.webp" alt="" loading="lazy" width="320" height="180"><span>Bookcase</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="media-study"><h3>Practicing in simulation</h3>
+          <div class="video-gallery compact-gallery" data-gallery>
+            <div id="simulation-panel" class="gallery-panel" role="tabpanel" aria-labelledby="simulation-sim-low-clearance">
+              <video controls muted playsinline preload="none" poster="assets/images/training/sim-low-clearance.webp" aria-label="Simulated humanoids carry a cabinet beneath a low ceiling.">
+                <source src="assets/videos/training/sim-low-clearance.mp4" type="video/mp4">
+                <a href="assets/videos/training/sim-low-clearance.mp4">Download this video</a>
+              </video>
+            </div>
+            <div class="clip-choices" role="tablist" aria-label="Simulation demonstrations">
+              <button id="simulation-sim-low-clearance" type="button" role="tab" aria-selected="true" aria-controls="simulation-panel" tabindex="0" data-clip="assets/videos/training/sim-low-clearance.mp4" data-poster="assets/images/training/sim-low-clearance.webp" data-label="Simulated humanoids carry a cabinet beneath a low ceiling."><img src="assets/images/training/sim-low-clearance.webp" alt="" loading="lazy" width="320" height="180"><span>Low ceiling</span></button>
+              <button id="simulation-sim-pitched-pivot" type="button" role="tab" aria-selected="false" aria-controls="simulation-panel" tabindex="-1" data-clip="assets/videos/training/sim-pitched-pivot.mp4" data-poster="assets/images/training/sim-pitched-pivot.webp" data-label="Simulated humanoids coordinate a pitched pivot while carrying a table."><img src="assets/images/training/sim-pitched-pivot.webp" alt="" loading="lazy" width="320" height="180"><span>Pivot turn</span></button>
+              <button id="simulation-sim-narrowing" type="button" role="tab" aria-selected="false" aria-controls="simulation-panel" tabindex="-1" data-clip="assets/videos/training/sim-narrowing.mp4" data-poster="assets/images/training/sim-narrowing.webp" data-label="Simulated humanoids carry a ladder through a narrowing passage."><img src="assets/images/training/sim-narrowing.webp" alt="" loading="lazy" width="320" height="180"><span>Narrowing</span></button>
+              <button id="simulation-sim-wall-obstacle" type="button" role="tab" aria-selected="false" aria-controls="simulation-panel" tabindex="-1" data-clip="assets/videos/training/sim-wall-obstacle.mp4" data-poster="assets/images/training/sim-wall-obstacle.webp" data-label="Simulated humanoids transport a ladder past a wall obstacle."><img src="assets/images/training/sim-wall-obstacle.webp" alt="" loading="lazy" width="320" height="180"><span>Wall obstacle</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="results" class="results wrap" aria-label="Key results">
+      <details class="disclosure results-detail">
+        <summary><span>Key results</span><span class="details-plus" aria-hidden="true">+</span></summary>
+        <div class="results-content">
+          <article class="result-study">
+            <div class="result-intro">
+              <h3>Simulation</h3>
+              <p>Held-out layouts and loads across seven corridor types and three difficulty levels.</p>
+            </div>
+            <figure class="paper-figure result-figure">
+              <a class="figure-link" href="assets/documents/figures/simulation-results.pdf" data-zoom="assets/images/simulation-results.webp" data-caption="Simulation: success and contact-free success by corridor type and clearance margin." aria-label="Enlarge the original simulation results plot">
+                <img src="assets/images/simulation-results.webp" width="2400" height="664" loading="lazy" alt="Original paper plot comparing PIVOT with Planner, Single-view, and Decentralized baselines across seven corridor types. PIVOT achieves 91.5% success and 83.6% contact-free success overall, versus 76.4% and 61.7% for Planner. The right panel shows contact-free success as clearance increases.">
+                <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg>Enlarge</span>
+              </a>
+            </figure>
+          </article>
+          <article class="result-study result-study-hardware">
+            <div class="result-intro">
+              <h3>Real robots</h3>
+              <p>Two Unitree G1 humanoids in tight spaces; 20 trials per method.</p>
+            </div>
+            <figure class="paper-figure result-figure">
+              <a class="figure-link" href="assets/documents/figures/real-results.pdf" data-zoom="assets/images/real-results.webp" data-caption="Real robots: success, contact-free success, and mean completion time compared with expert teleoperation." aria-label="Enlarge the original real-robot results plot">
+                <img src="assets/images/real-results.webp" width="2400" height="1699" loading="lazy" alt="Original paper plot: PIVOT achieves 80% success and 45% contact-free success with a mean completion time of 48 seconds. Expert teleoperation achieves 90% success and 60% contact-free success with a mean completion time of 95 seconds. There are 20 trials per method.">
+                <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg>Enlarge</span>
+              </a>
+            </figure>
+          </article>
+          <section class="result-group" aria-labelledby="coordination-results-heading">
+            <h3 id="coordination-results-heading">Coordination and perception</h3>
+            <div class="ablation-grid">
+              <article class="result-study">
+                <div class="result-intro">
+                  <h4>Shared-load formulation</h4>
+                  <p>How action representation, sensor alignment, and motion selection affect tight-corridor transport.</p>
+                </div>
+                <figure class="paper-figure result-figure">
+                  <a class="figure-link" href="assets/documents/figures/formulation-ablation.pdf" data-zoom="assets/images/formulation-ablation.webp" data-caption="Formulation ablation: contact-free success in tight corridors." aria-label="Enlarge the original formulation ablation plot">
+                    <img src="assets/images/formulation-ablation.webp" width="2400" height="1040" loading="lazy" alt="Original formulation ablation plot. PIVOT achieves 69.6% contact-free success in tight corridors; removing load-frame alignment yields 47.6%, and independent robot-space actions yield 26.9%. Other variants remove selection, the clearance head, pretrained initialization, or the second view.">
+                    <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg>Enlarge</span>
+                  </a>
+                </figure>
+              </article>
+              <article class="result-study">
+                <div class="result-intro">
+                  <h4>Complementary robot views</h4>
+                  <p>Cooperative perception under partial visibility, and load estimation on held-out objects.</p>
+                </div>
+                <figure class="paper-figure result-figure">
+                  <a class="figure-link" href="assets/documents/figures/perception-ablation.pdf" data-zoom="assets/images/perception-ablation.webp" data-caption="Perception ablations: complementary visibility and held-out load geometry." aria-label="Enlarge the original perception ablation plot">
+                    <img src="assets/images/perception-ablation.webp" width="2400" height="1391" loading="lazy" alt="Original perception ablations. When only the trailing robot sees the obstacle, PIVOT succeeds in 78.1% of episodes, versus 36.4% for unaligned fusion and 22.3% for Single-view. On held-out loads, the full RGB–LiDAR load head achieves 83.6% success, versus 73.7% for LiDAR-only and 88.1% with true load geometry.">
+                    <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg>Enlarge</span>
+                  </a>
+                </figure>
+              </article>
+            </div>
+          </section>
+          <section class="result-group" aria-labelledby="training-results-heading">
+            <h3 id="training-results-heading">Demonstrations and refinement</h3>
+            <div class="ablation-grid">
+              <article class="result-study">
+                <div class="result-intro">
+                  <h4>Paired demonstrations</h4>
+                  <p>Demonstrated maneuvers and intermediate resets help the teacher learn difficult turns and low clearances.</p>
+                </div>
+                <figure class="paper-figure result-figure">
+                  <a class="figure-link" href="assets/documents/figures/demonstration-ablation.pdf" data-zoom="assets/images/demonstration-ablation.webp" data-caption="Teacher ablation: the effect of paired demonstrations across corridor types." aria-label="Enlarge the original paired-demonstration ablation plot">
+                    <img src="assets/images/demonstration-ablation.webp" width="2400" height="1157" loading="lazy" alt="Original teacher ablation across seven corridor types. The full teacher achieves 88%, 91%, and 86% success on tight right-angle turns, S-curves, and low-clearance passages, versus 39%, 52%, and 44% with planner resets only. Other variants remove the maneuver prior or demonstration resets.">
+                    <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg>Enlarge</span>
+                  </a>
+                </figure>
+              </article>
+              <article class="result-study">
+                <div class="result-intro">
+                  <h4>Student training stages</h4>
+                  <p>Success and contact-free success improve through demonstrations and reinforcement-learning refinement.</p>
+                </div>
+                <figure class="paper-figure result-figure">
+                  <a class="figure-link" href="assets/documents/figures/training-ablation.pdf" data-zoom="assets/images/training-ablation.webp" data-caption="Student performance after distillation, VR data, real teleoperation, and RL post-training." aria-label="Enlarge the original training-stage ablation plot">
+                    <img src="assets/images/training-ablation.webp" width="2400" height="747" loading="lazy" alt="Original training-stage plot. Success and contact-free success rise from 78.4% and 62.0% after distillation to 91.5% and 83.6% after adding VR demonstrations, real teleoperation, and RL post-training.">
+                    <span class="zoom-hint"><svg class="icon" aria-hidden="true"><use href="#icon-expand"/></svg>Enlarge</span>
+                  </a>
+                </figure>
+              </article>
+            </div>
+          </section>
+        </div>
+      </details>
+    </section>
+
+    <section id="citation" class="citation wrap" aria-labelledby="citation-heading">
+      <div class="citation-heading"><h2 id="citation-heading">Citation</h2><div class="citation-actions"><a href="assets/documents/pivot.bib" download>Download BibTeX</a><button id="copy-citation" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg><span>Copy citation</span></button></div></div>
+      <details class="disclosure citation-detail"><summary><span>Citation details</span><span class="details-plus" aria-hidden="true">+</span></summary><pre><code id="bibtex">@misc{raj2026pivot,
+  title={PIVOT: Learning Cooperative Humanoid
+    Loco-Manipulation in Confined Spaces},
+  author={Amir Hossain Raj and Dibyendu Das
+    and Harsh Rangwala and Xuesu Xiao},
+  year={2026},
+  eprint={2611.36906},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2611.36906}
+}</code></pre></details><p id="copy-status" class="sr-only" role="status"></p>
+      <p id="equal-contribution" class="author-note">* Equal contribution: Dibyendu Das and Harsh Rangwala.</p>
+    </section>
+  </main>
+
+  <dialog id="figure-dialog" aria-label="Enlarged research figure"><div class="dialog-toolbar"><p id="figure-caption"></p><button id="close-figure" aria-label="Close enlarged figure" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></div><div class="dialog-image-wrap" tabindex="0" role="region" aria-label="Scrollable full-size research figure"><img id="figure-image" alt=""></div></dialog>
+</body>
+</html>

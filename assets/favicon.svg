@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Pivot! A couch turning on a staircase</title>
+  <rect width="64" height="64" rx="13" fill="#62478c"/>
+  <path d="M4 58h15V48h13V38h13V28h15" fill="none" stroke="#e6ddf0" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M6 34 43 7h12M11 30v10M48 7v11" fill="none" stroke="#b9a4d3" stroke-width="3" stroke-linecap="round"/>
+  <g transform="rotate(-32 33 33)" stroke="#493249" stroke-width="2" stroke-linejoin="round">
+    <path d="M15 44v6m35-6v6" stroke-width="4" stroke-linecap="round"/>
+    <rect x="14" y="17" width="38" height="24" rx="7" fill="#ead3ae"/>
+    <path d="M33 20v16" fill="none" stroke="#b89c78" stroke-width="1.5"/>
+    <rect x="12" y="33" width="42" height="13" rx="4" fill="#d0ad7f"/>
+    <path d="M18 35h30" fill="none" stroke="#f8e8cd" stroke-width="2"/>
+    <rect x="9" y="28" width="9" height="18" rx="4" fill="#f2dfbf"/>
+    <rect x="48" y="28" width="9" height="18" rx="4" fill="#f2dfbf"/>
+  </g>
+</svg>
